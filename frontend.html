@@ -4,56 +4,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>CRUD</title>
 </head>
 
 <body>
-    <!-- Form user ke data lene ke liye -->
-    <form onsubmit="post(event)">
-        name: <input type="text" id="name"><br>
-        password: <input type="password" id="password"><br>
-        phone: <input type="number" id="phone"><br>
-        city: <input type="text" id="city"><br>
+
+    <!-- POST FORM -->
+    <h2>POST USER</h2>
+    <form onsubmit="postUser(event)">
+        name: <input type="text" id="p_name"><br>
+        password: <input type="password" id="p_password"><br>
+        phone: <input type="number" id="p_phone"><br>
+        city: <input type="text" id="p_city"><br>
         <button type="submit">POST</button>
     </form>
 
-    <button onclick="put()">PUT</button>
-    <button onclick="delete_data()">DELETE</button>
+    <hr>
+
+    <!-- PUT FORM (UPDATE USER) -->
+    <h2>PUT USER</h2>
+    <form onsubmit="putUser(event)">
+        User ID: <input type="number" id="u_id"><br>
+        New Name: <input type="text" id="u_name"><br>
+        New Phone: <input type="number" id="u_phone"><br>
+        New City: <input type="text" id="u_city"><br>
+        <button type="submit">UPDATE (PUT)</button>
+    </form>
+
+    <hr>
+
+    <!-- DELETE FORM -->
+    <h2>DELETE USER</h2>
+    <form onsubmit="deleteUser(event)">
+        User ID: <input type="number" id="d_id"><br>
+        <button type="submit">DELETE</button>
+    </form>
+
 
     <script>
 
-        // POST FUNCTION
-        async function post() {
-            e.preventDefault(); // form submit hone se page refresh na ho
+        // --------------------- POST ---------------------
+        async function postUser(e) {
+            e.preventDefault();
 
-            // 1️⃣ Input ki values lena
             let obj = {
-                name: document.getElementById("name").value,
-                password: document.getElementById("password").value,
-                phone: document.getElementById("phone").value,
-                city: document.getElementById("city").value,
+                name: document.getElementById("p_name").value,
+                password: document.getElementById("p_password").value,
+                phone: document.getElementById("p_phone").value,
+                city: document.getElementById("p_city").value
             };
 
-            // 2️⃣ Server par POST request bhejna
             let resp = await fetch("http://localhost:8000/api/users", {
                 method: "POST",
                 headers: { "content-type": "application/json" },
                 body: JSON.stringify(obj)
             });
 
-            // 3️⃣ Response receive karna
             let data = await resp.json();
             console.log("POST:", data);
         }
 
 
-        // PUT FUNCTION (user update)
-        async function put() {
+        // --------------------- PUT ---------------------
+        async function putUser(e) {
+            e.preventDefault();
 
-            let resp = await fetch("http://localhost:8000/api/users/2", {
+            let id = document.getElementById("u_id").value;
+
+            let obj = {
+                name: document.getElementById("u_name").value,
+                phone: document.getElementById("u_phone").value,
+                city: document.getElementById("u_city").value
+            };
+
+            let resp = await fetch(`http://localhost:8000/api/users/${id}`, {
                 method: "PUT",
                 headers: { "content-type": "application/json" },
-                body: JSON.stringify({ name: "Mr. Navin" })
+                body: JSON.stringify(obj)
             });
 
             let data = await resp.json();
@@ -61,10 +88,13 @@
         }
 
 
-        // DELETE FUNCTION
-        async function delete_data() {
+        // --------------------- DELETE ---------------------
+        async function deleteUser(e) {
+            e.preventDefault();
 
-            let resp = await fetch("http://localhost:8000/api/users/2", {
+            let id = document.getElementById("d_id").value;
+
+            let resp = await fetch(`http://localhost:8000/api/users/${id}`, {
                 method: "DELETE"
             });
 

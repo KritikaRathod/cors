@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- Form user ke data lene ke liye -->
+    <form onsubmit="post(event)">
+        name: <input type="text" id="name"><br>
+        password: <input type="password" id="password"><br>
+        phone: <input type="number" id="phone"><br>
+        city: <input type="text" id="city"><br>
+        <button type="submit">POST</button>
+    </form>
+
+    <button onclick="put()">PUT</button>
+    <button onclick="delete_data()">DELETE</button>
+
+    <script>
+
+        // POST FUNCTION
+        async function post() {
+            e.preventDefault(); // form submit hone se page refresh na ho
+
+            // 1️⃣ Input ki values lena
+            let obj = {
+                name: document.getElementById("name").value,
+                password: document.getElementById("password").value,
+                phone: document.getElementById("phone").value,
+                city: document.getElementById("city").value,
+            };
+
+            // 2️⃣ Server par POST request bhejna
+            let resp = await fetch("http://localhost:8000/api/users", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify(obj)
+            });
+
+            // 3️⃣ Response receive karna
+            let data = await resp.json();
+            console.log("POST:", data);
+        }
+
+
+        // PUT FUNCTION (user update)
+        async function put() {
+
+            let resp = await fetch("http://localhost:8000/api/users/2", {
+                method: "PUT",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ name: "Mr. Navin" })
+            });
+
+            let data = await resp.json();
+            console.log("PUT:", data);
+        }
+
+
+        // DELETE FUNCTION
+        async function delete_data() {
+
+            let resp = await fetch("http://localhost:8000/api/users/2", {
+                method: "DELETE"
+            });
+
+            let data = await resp.json();
+            console.log("DELETE:", data);
+        }
+
+    </script>
+
+</body>
+
+</html>
